@@ -1,0 +1,44 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusPass | Gate Scanner</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<nav>
+    <h2>CampusPass</h2>
+    <a href="/">Registration</a>
+</nav>
+
+<main class="container">
+    <h1>Gate Check-In</h1>
+    <p>Scan the student's QR pass to verify entry.</p>
+
+    <p id="connectionStatus">Checking connection...</p>
+    <p id="pendingCount">Pending check-ins: 0</p>
+
+    <div id="reader"></div>
+
+    <button id="startScanner">Start Scanner</button>
+    <button id="stopScanner" disabled>Stop Scanner</button>
+
+    <p id="scanMessage" role="status"></p>
+
+    <section id="studentResult" class="pass-card" hidden>
+        <h2 id="resultTitle"></h2>
+        <p id="resultName"></p>
+        <p id="resultId"></p>
+        <p id="resultWorkshop"></p>
+    </section>
+</main>
+
+<script src="https://unpkg.com/html5-qrcode"></script>
+<script src="/static/scanner.js"></script>
+<script src="/static/register-sw.js"></script>
+
+</body>
+</html>

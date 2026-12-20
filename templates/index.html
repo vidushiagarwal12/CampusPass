@@ -1,0 +1,64 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusPass | Registration</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<nav>
+    <h2>CampusPass</h2>
+    <a href="/scanner">Gate Scanner</a>
+</nav>
+
+<main class="container">
+    <h1>Student Registration</h1>
+    <p>Register for a technical workshop and generate your entry pass.</p>
+
+    <form id="registrationForm">
+
+        <label for="name">Student Name</label>
+        <input id="name" type="text" maxlength="100" required>
+
+        <label for="student_id">Student ID</label>
+        <input id="student_id" type="text" maxlength="50" required>
+
+        <label for="email">Email Address</label>
+        <input id="email" type="email" required>
+
+        <label for="workshop_id">Select Workshop</label>
+        <select id="workshop_id" required>
+            <option value="">Loading workshops...</option>
+        </select>
+
+        <button type="submit" id="generateButton">
+            Generate Pass
+        </button>
+    </form>
+
+    <p id="message" role="status"></p>
+
+    <section id="passResult" class="pass-card" hidden>
+        <h2>Event Pass Generated</h2>
+
+        <p id="passName"></p>
+        <p id="passStudentId"></p>
+        <p id="passWorkshop"></p>
+        <p id="passToken"></p>
+
+        <img id="qrImage" alt="CampusPass QR Code">
+
+        <button type="button" id="downloadQR">
+            Download QR Code
+        </button>
+    </section>
+</main>
+
+<script src="/static/app.js"></script>
+<script src="/static/register-sw.js"></script>
+
+</body>
+</html>
